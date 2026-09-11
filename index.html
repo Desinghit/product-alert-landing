@@ -1,379 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T2B — Time to Buy — Compra en el momento justo</title>
-<style>
-  :root{
-    --bg: #0E1A26;
-    --surface: #142434;
-    --surface-2: #1B2E40;
-    --text: #EAF1F6;
-    --text-dim: #8CA0B3;
-    --accent: #F2B134;
-    --signal: #3ECF8E;
-    --signal-dim: #1e4033;
-    --border: #24384C;
-    --mono: 'IBM Plex Mono', monospace;
-    --display: 'Sora', sans-serif;
-    --body: 'Inter', sans-serif;
-  }
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  body{
-    background: radial-gradient(ellipse at top, #10202f 0%, #0a141d 70%);
-    color: var(--text);
-    font-family: var(--body);
-    line-height: 1.5;
-  }
-  a{ color: inherit; }
-  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zonaprecios — comparador de precios</title>
 
-  /* NAV */
-  nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 28px 24px;
-    max-width: 1080px;
-    margin: 0 auto;
-  }
-  .brand{
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 18px;
-    display:flex; align-items:center; gap:8px;
-  }
-  .brand-dot{
-    width:8px; height:8px; border-radius:50%;
-    background: var(--signal);
-    box-shadow: 0 0 8px var(--signal);
-  }
+    <!--
+      Esta era la página de "próximamente" del proyecto cuando se llamaba T2B.
+      El proyecto ya está lanzado en zonaprecios.es, así que aquí solo queda la
+      redirección: quien llegue por un enlace antiguo acaba en la web buena en
+      vez de leer un anuncio de algo que ya existe.
 
-  /* HERO */
-  .hero{
-    padding: 60px 24px 40px 24px;
-    max-width: 1080px;
-    margin: 0 auto;
-    display:grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 48px;
-    align-items:center;
-  }
-  .eyebrow{
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-  h1{
-    font-family: var(--display);
-    font-size: 46px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    line-height: 1.1;
-    margin-bottom: 20px;
-  }
-  h1 span{ color: var(--accent); }
-  .hero-sub{
-    color: var(--text-dim);
-    font-size: 17px;
-    max-width: 480px;
-    margin-bottom: 32px;
-  }
+      GitHub Pages no permite responder un 301 de verdad, así que se usa el
+      refresco inmediato por metaetiqueta, que Google trata como redirección, y
+      la etiqueta canónica para que traslade a zonaprecios.es lo que esta página
+      hubiera acumulado.
+    -->
+    <meta http-equiv="refresh" content="0; url=https://zonaprecios.es/" />
+    <link rel="canonical" href="https://zonaprecios.es/" />
+    <meta
+      name="description"
+      content="El proyecto T2B es ahora Zonaprecios: comparador de precios de electrónica, informática y videojuegos."
+    />
 
-  /* FORM */
-  .signup-form{
-    display:flex;
-    gap: 10px;
-    max-width: 440px;
-    margin-bottom: 12px;
-  }
-  .signup-form input{
-    flex:1;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    color: var(--text);
-    font-family: var(--body);
-    font-size: 14px;
-  }
-  .signup-form input::placeholder{ color: var(--text-dim); }
-  .signup-form input:focus{ outline: none; border-color: var(--accent); }
-  .signup-form button{
-    background: var(--accent);
-    color: #1a1305;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 22px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .form-note{
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-  }
-  .form-success{
-    display:none;
-    background: var(--signal-dim);
-    border: 1px solid var(--signal);
-    color: var(--signal);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 13px;
-    max-width: 440px;
-    margin-bottom: 12px;
-    font-family: var(--mono);
-  }
-
-  /* HERO VISUAL */
-  .hero-visual{
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 20px;
-  }
-  .hv-row{
-    display:flex; align-items:center; justify-content:space-between;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-  }
-  .hv-row.best{
-    border-color: var(--signal-dim);
-    background: linear-gradient(180deg, rgba(62,207,142,0.08), transparent);
-  }
-  .hv-name{ font-size:13px; font-weight:600; }
-  .hv-sub{ font-family: var(--mono); font-size:10px; color: var(--text-dim); margin-top:2px; }
-  .hv-price{ font-family: var(--mono); font-weight:600; font-size:16px; }
-  .hv-badge{
-    font-family: var(--mono); font-size:9px; color: var(--signal);
-    background: var(--signal-dim); padding:2px 6px; border-radius:6px; margin-left:6px;
-  }
-  .hv-alert{
-    margin-top: 14px;
-    background: var(--surface-2);
-    border: 1px dashed var(--accent);
-    border-radius: 14px;
-    padding: 14px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent);
-    text-align:center;
-  }
-
-  /* PROBLEM / FEATURES */
-  .section{ padding: 70px 24px; max-width: 1080px; margin: 0 auto; }
-  .section-eyebrow{
-    font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px;
-  }
-  .section h2{
-    font-family: var(--display); font-size: 30px; font-weight: 700;
-    letter-spacing: -0.5px; margin-bottom: 40px; max-width: 560px;
-  }
-  .features{
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .feature{
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 26px;
-  }
-  .feature-num{
-    font-family: var(--mono); font-size: 11px; color: var(--accent);
-    margin-bottom: 14px;
-  }
-  .feature h3{
-    font-family: var(--display); font-size: 17px; margin-bottom: 8px;
-  }
-  .feature p{ color: var(--text-dim); font-size: 13.5px; }
-
-  /* CTA BOTTOM */
-  .cta-bottom{
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 50px 40px;
-    text-align:center;
-    margin: 0 24px 80px 24px;
-    max-width: 1032px;
-    margin-left:auto; margin-right:auto;
-  }
-  .cta-bottom h2{ margin-bottom: 12px; }
-  .cta-bottom p{ color: var(--text-dim); margin-bottom: 28px; }
-  .cta-bottom .signup-form{ margin: 0 auto 12px auto; }
-  .cta-bottom .form-note, .cta-bottom .form-success{ margin-left:auto; margin-right:auto; }
-
-  footer{
-    text-align:center;
-    padding: 30px 24px 50px 24px;
-    color: var(--text-dim);
-    font-family: var(--mono);
-    font-size: 11px;
-  }
-
-  @media (max-width: 800px){
-    .hero{ grid-template-columns: 1fr; }
-    .features{ grid-template-columns: 1fr; }
-    h1{ font-size: 34px; }
-    .signup-form{ flex-direction: column; }
-  }
-</style>
-</head>
-<body>
-
-<nav>
-  <div class="brand"><span class="brand-dot"></span>T2B</div>
-</nav>
-
-<section class="hero">
-  <div>
-    <div class="eyebrow">T2B · Time to Buy · Próximamente</div>
-    <h1>Compra siempre al <span>mejor precio</span>, en las tiendas de las que ya te fías.</h1>
-    <p class="hero-sub">Busca un producto, sigue su precio en tiempo real y recibe un aviso solo cuando de verdad baje. Tú decides qué vendedores quieres ver.</p>
-
-    <form class="signup-form" id="waitlistForm">
-      <input type="email" id="emailInput" name="email" placeholder="tu@email.com" required>
-      <button type="submit">Apuntarme</button>
-    </form>
-    <div class="form-success" id="formSuccess">✓ Listo, te avisamos en cuanto esté disponible.</div>
-    <div class="form-note">Sin spam. Un email cuando lancemos, nada más.</div>
-  </div>
-
-  <div class="hero-visual">
-    <div class="hv-row best">
-      <div>
-        <div class="hv-name">Farmatop <span class="hv-badge">MEJOR</span></div>
-        <div class="hv-sub">Envío gratis · 2 días</div>
-      </div>
-      <div class="hv-price">17,90€</div>
-    </div>
-    <div class="hv-row">
-      <div>
-        <div class="hv-name">DermoShop</div>
-        <div class="hv-sub">Envío 3,95€</div>
-      </div>
-      <div class="hv-price">18,50€</div>
-    </div>
-    <div class="hv-row">
-      <div>
-        <div class="hv-name">Perfumería Luz</div>
-        <div class="hv-sub">Envío gratis · 4 días</div>
-      </div>
-      <div class="hv-price">19,20€</div>
-    </div>
-    <div class="hv-alert">🔔 Te avisamos si baja de 15,00€</div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-eyebrow">El problema</div>
-  <h2>Buscar el mejor precio a mano es un trabajo a tiempo parcial que nadie quiere hacer.</h2>
-  <div class="features">
-    <div class="feature">
-      <div class="feature-num">01</div>
-      <h3>Los precios cambian cada día</h3>
-      <p>Lo que hoy cuesta 20€ mañana puede costar 15€, y nadie tiene tiempo de comprobarlo a diario en cinco tiendas distintas.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-num">02</div>
-      <h3>No todos los vendedores son de fiar</h3>
-      <p>El precio más bajo no sirve de nada si viene de una tienda en la que no confías. Quieres comparar solo entre las que sí.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-num">03</div>
-      <h3>Las alertas genéricas avisan de más</h3>
-      <p>Recibir notificaciones de vendedores que ni conoces satura y hace que acabes ignorando todas las alertas, incluso las buenas.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0;">
-  <div class="section-eyebrow">Cómo funciona</div>
-  <h2>Tres pasos, y a partir de ahí T2B vigila por ti.</h2>
-  <div class="features">
-    <div class="feature">
-      <div class="feature-num">01</div>
-      <h3>Busca el producto</h3>
-      <p>Pega un enlace o el nombre del producto que quieres seguir.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-num">02</div>
-      <h3>Elige tus vendedores</h3>
-      <p>Marca en qué tiendas confías. El resto no volverá a aparecer.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-num">03</div>
-      <h3>Pon tu precio y espera</h3>
-      <p>Te avisamos en el momento exacto en que el precio cae por debajo de lo que marcaste.</p>
-    </div>
-  </div>
-</section>
-
-<div class="cta-bottom">
-  <h2 style="font-family: var(--display); font-size: 26px; font-weight:700;">Sé de los primeros en probarlo</h2>
-  <p>Estamos terminando de construirlo. Apúntate y te avisamos en cuanto puedas empezar a usarlo.</p>
-  <form class="signup-form" id="waitlistForm2">
-    <input type="email" id="emailInput2" name="email" placeholder="tu@email.com" required>
-    <button type="submit">Apuntarme</button>
-  </form>
-  <div class="form-success" id="formSuccess2">✓ Listo, te avisamos en cuanto esté disponible.</div>
-  <div class="form-note">Sin spam. Un email cuando lancemos, nada más.</div>
-</div>
-
-<footer>PRODUCT ALERT — CONCEPTO EN VALIDACIÓN</footer>
-
-<script>
-  const FORMSPREE_URL = 'https://formspree.io/f/meebnllz';
-
-  function handleSubmit(formId, inputId, successId){
-    const form = document.getElementById(formId);
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      const email = document.getElementById(inputId).value;
-      if(!email) return;
-
-      const button = form.querySelector('button');
-      const originalText = button.textContent;
-      button.textContent = 'Enviando...';
-      button.disabled = true;
-
-      fetch(FORMSPREE_URL, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      })
-      .then(response => {
-        if(response.ok){
-          form.style.display = 'none';
-          document.getElementById(successId).style.display = 'block';
-        } else {
-          button.textContent = originalText;
-          button.disabled = false;
-          alert('Algo ha ido mal, prueba de nuevo en un momento.');
-        }
-      })
-      .catch(() => {
-        button.textContent = originalText;
-        button.disabled = false;
-        alert('Algo ha ido mal, prueba de nuevo en un momento.');
-      });
-    });
-  }
-  handleSubmit('waitlistForm', 'emailInput', 'formSuccess');
-  handleSubmit('waitlistForm2', 'emailInput2', 'formSuccess2');
-</script>
-
-</body>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0b1524;
+        color: #e8eef7;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+        padding: 1.5rem;
+      }
+      p {
+        margin: 0 0 1.25rem;
+        color: #9fb0c7;
+        font-size: 0.95rem;
+      }
+      a {
+        color: #0b1524;
+        background: #f0b429;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.7rem 1.4rem;
+        border-radius: 999px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Este proyecto ahora se llama Zonaprecios.</p>
+      <a href="https://zonaprecios.es/">Ir a zonaprecios.es</a>
+    </main>
+    <script>
+      location.replace('https://zonaprecios.es/')
+    </script>
+  </body>
 </html>
